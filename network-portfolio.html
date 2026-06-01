@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Network Engineer — Lab Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f0e8;
+    --ink: #1a1410;
+    --accent: #e85d04;
+    --accent2: #0077b6;
+    --muted: #8a7e72;
+    --card: #ffffff;
+    --border: #d9d0c4;
+    --green: #2d6a4f;
+    --yellow: #f4a261;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Grain texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.4;
+  }
+
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 60px 24px 100px;
+  }
+
+  /* Header */
+  .header {
+    border-bottom: 3px solid var(--ink);
+    padding-bottom: 32px;
+    margin-bottom: 48px;
+    position: relative;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .name-block h1 {
+    font-size: clamp(32px, 6vw, 52px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+
+  .name-block h1 span {
+    color: var(--accent);
+  }
+
+  .name-block p {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .badge-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-end;
+  }
+
+  .badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 4px 12px;
+    border-radius: 2px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .badge-orange { background: var(--accent); color: white; }
+  .badge-blue { background: var(--accent2); color: white; }
+  .badge-green { background: var(--green); color: white; }
+
+  /* Progress track */
+  .progress-track {
+    margin: 40px 0;
+    padding: 24px;
+    border: 2px solid var(--ink);
+    background: white;
+    position: relative;
+  }
+
+  .progress-track::before {
+    content: 'LEARNING PROGRESS';
+    position: absolute;
+    top: -10px;
+    left: 16px;
+    background: white;
+    padding: 0 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+  }
+
+  .track-bar {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+
+  .track-segment {
+    height: 8px;
+    flex: 1;
+    background: var(--border);
+    border-radius: 1px;
+    transition: background 0.3s;
+  }
+
+  .track-segment.done { background: var(--accent); }
+  .track-segment.active { background: var(--yellow); }
+
+  .track-labels {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  /* Lab cards */
+  .section-title {
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .lab-card {
+    border: 2px solid var(--ink);
+    background: var(--card);
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+    animation: slideUp 0.4s ease both;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .lab-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 2px solid var(--ink);
+    background: var(--ink);
+    color: white;
+  }
+
+  .lab-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    opacity: 0.6;
+  }
+
+  .lab-title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+
+  .lab-status {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 4px 10px;
+    border-radius: 2px;
+    background: var(--accent);
+    color: white;
+    letter-spacing: 1px;
+  }
+
+  .lab-status.locked {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.4);
+  }
+
+  .lab-body {
+    padding: 20px;
+  }
+
+  .lab-summary {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #3a3028;
+    margin-bottom: 16px;
+  }
+
+  .skills-learned {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .skill-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 3px 10px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 2px;
+    letter-spacing: 0.5px;
+  }
+
+  .skill-tag.highlight {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(232,93,4,0.05);
+  }
+
+  /* Config snippet */
+  .config-block {
+    background: #1a1410;
+    border-radius: 4px;
+    padding: 16px;
+    margin: 16px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-x: auto;
+  }
+
+  .config-block .comment { color: #6b7c5e; }
+  .config-block .cmd { color: #a8d8a8; }
+  .config-block .param { color: #f4a261; }
+  .config-block .prompt { color: #e85d04; }
+
+  /* Topology visual */
+  .topology {
+    background: #faf8f5;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px;
+    margin: 16px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-align: center;
+    line-height: 2;
+  }
+
+  .topo-row {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-bottom: 4px;
+  }
+
+  .topo-device {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .topo-box {
+    padding: 6px 12px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  .topo-hr { background: rgba(45,106,79,0.15); border: 1px solid var(--green); color: var(--green); }
+  .topo-it { background: rgba(0,119,182,0.1); border: 1px solid var(--accent2); color: var(--accent2); }
+  .topo-sales { background: rgba(232,93,4,0.1); border: 1px solid var(--accent); color: var(--accent); }
+  .topo-switch { background: var(--ink); color: white; padding: 8px 20px; }
+
+  .topo-ip {
+    font-size: 9px;
+    color: var(--muted);
+  }
+
+  .topo-line {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  /* Result boxes */
+  .result-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 16px 0;
+  }
+
+  .result-box {
+    padding: 10px;
+    border-radius: 3px;
+    text-align: center;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .result-pass { background: rgba(45,106,79,0.1); border: 1px solid var(--green); color: var(--green); }
+  .result-fail { background: rgba(232,93,4,0.08); border: 1px solid var(--accent); color: var(--accent); }
+
+  .result-box .r-label { font-size: 9px; opacity: 0.7; margin-bottom: 4px; }
+  .result-box .r-value { font-weight: 700; font-size: 13px; }
+
+  /* LinkedIn post */
+  .linkedin-section {
+    margin-top: 48px;
+  }
+
+  .linkedin-card {
+    border: 2px solid var(--accent2);
+    background: white;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .linkedin-header {
+    background: var(--accent2);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .linkedin-header span {
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .li-icon {
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--accent2);
+    font-family: sans-serif;
+  }
+
+  .linkedin-post {
+    padding: 24px;
+  }
+
+  .post-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .author-avatar {
+    width: 44px;
+    height: 44px;
+    background: var(--ink);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 800;
+    font-size: 16px;
+  }
+
+  .author-info p:first-child {
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .author-info p:last-child {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .post-content {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #2a2420;
+    white-space: pre-line;
+  }
+
+  .post-content .highlight {
+    color: var(--accent2);
+    font-weight: 600;
+  }
+
+  .post-tags {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .post-tag {
+    color: var(--accent2);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .copy-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: var(--accent2);
+    color: white;
+    border: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    border-top: 1px solid rgba(255,255,255,0.2);
+  }
+
+  .copy-btn:hover { background: #005f92; }
+  .copy-btn.copied { background: var(--green); }
+
+  /* Coming soon labs */
+  .coming-soon {
+    opacity: 0.4;
+    filter: blur(0.3px);
+  }
+
+  .locked-overlay {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    gap: 8px;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 2px solid var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: gap;
+  }
+
+  footer p {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .footer-stamp {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 6px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    transform: rotate(-1deg);
+  }
+
+  @media (max-width: 600px) {
+    .result-grid { grid-template-columns: 1fr; }
+    .topo-row { gap: 12px; }
+    .header-top { flex-direction: column; }
+    .badge-stack { align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-top">
+      <div class="name-block">
+        <h1>Network<br><span>Engineer</span></h1>
+        <p>// Packet Tracer Lab Portfolio</p>
+      </div>
+      <div class="badge-stack">
+        <span class="badge badge-orange">Cisco Packet Tracer</span>
+        <span class="badge badge-blue">CCNA Track</span>
+        <span class="badge badge-green">Intermediate → Expert</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Progress -->
+  <div class="progress-track">
+    <div class="track-bar">
+      <div class="track-segment done"></div>
+      <div class="track-segment active"></div>
+      <div class="track-segment"></div>
+      <div class="track-segment"></div>
+      <div class="track-segment"></div>
+      <div class="track-segment"></div>
+      <div class="track-segment"></div>
+      <div class="track-segment"></div>
+      <div class="track-segment"></div>
+      <div class="track-segment"></div>
+    </div>
+    <div class="track-labels">
+      <span>VLANs ✓</span>
+      <span>Inter-VLAN</span>
+      <span>OSPF</span>
+      <span>BGP</span>
+      <span>Enterprise</span>
+    </div>
+  </div>
+
+  <!-- Labs Section -->
+  <p class="section-title">Completed Labs</p>
+
+  <!-- LAB 1 CARD -->
+  <div class="lab-card">
+    <div class="lab-card-header">
+      <div>
+        <div class="lab-number">LAB 01 / SWITCHING</div>
+        <div class="lab-title">VLAN Segmentation — HR, IT & Sales</div>
+      </div>
+      <span class="lab-status">✓ COMPLETE</span>
+    </div>
+    <div class="lab-body">
+
+      <p class="lab-summary">
+        Built a segmented LAN for a 3-department company using a Cisco 2960 switch. Created VLANs 10, 20, and 30 to isolate HR, IT, and Sales traffic — preventing unauthorized cross-department communication without a Layer 3 device.
+      </p>
+
+      <!-- Topology -->
+      <div class="topology">
+        <div class="topo-row">
+          <div class="topo-device">
+            <div class="topo-box topo-hr">HR-PC1</div>
+            <div class="topo-ip">192.168.10.1</div>
+            <div class="topo-ip">VLAN 10 · Fa0/1</div>
+          </div>
+          <div class="topo-device">
+            <div class="topo-box topo-hr">HR-PC2</div>
+            <div class="topo-ip">192.168.10.2</div>
+            <div class="topo-ip">VLAN 10 · Fa0/2</div>
+          </div>
+          <div class="topo-device">
+            <div class="topo-box topo-it">IT-PC1</div>
+            <div class="topo-ip">192.168.20.1</div>
+            <div class="topo-ip">VLAN 20 · Fa0/3</div>
+          </div>
+          <div class="topo-device">
+            <div class="topo-box topo-sales">Sales-PC1</div>
+            <div class="topo-ip">192.168.30.1</div>
+            <div class="topo-ip">VLAN 30 · Fa0/4</div>
+          </div>
+        </div>
+        <div style="color:var(--muted); margin: 6px 0;">│ │ │ │</div>
+        <div class="topo-device" style="margin: 0 auto; display:inline-flex;">
+          <div class="topo-box topo-switch">CISCO 2960 SWITCH</div>
+        </div>
+      </div>
+
+      <!-- Config snippet -->
+      <div class="config-block">
+        <span class="comment">! Create and name VLANs</span><br>
+        <span class="prompt">Switch#</span> <span class="cmd">conf t</span><br>
+        <span class="prompt">Switch(config)#</span> <span class="cmd">vlan</span> <span class="param">10</span><br>
+        <span class="prompt">Switch(config-vlan)#</span> <span class="cmd">name</span> <span class="param">HR</span><br><br>
+        <span class="comment">! Assign port to VLAN</span><br>
+        <span class="prompt">Switch(config)#</span> <span class="cmd">interface fastEthernet</span> <span class="param">0/1</span><br>
+        <span class="prompt">Switch(config-if)#</span> <span class="cmd">switchport mode access</span><br>
+        <span class="prompt">Switch(config-if)#</span> <span class="cmd">switchport access vlan</span> <span class="param">10</span><br><br>
+        <span class="comment">! Verify</span><br>
+        <span class="prompt">Switch#</span> <span class="cmd">show vlan brief</span>
+      </div>
+
+      <!-- Test results -->
+      <div class="result-grid">
+        <div class="result-box result-pass">
+          <div class="r-label">HR-PC1 → HR-PC2</div>
+          <div class="r-value">✓ PASS</div>
+          <div class="r-label">Same VLAN 10</div>
+        </div>
+        <div class="result-box result-fail">
+          <div class="r-label">HR-PC1 → IT-PC1</div>
+          <div class="r-value">✗ ISOLATED</div>
+          <div class="r-label">VLAN 10 vs 20</div>
+        </div>
+        <div class="result-box result-fail">
+          <div class="r-label">HR-PC1 → Sales</div>
+          <div class="r-value">✗ ISOLATED</div>
+          <div class="r-label">VLAN 10 vs 30</div>
+        </div>
+      </div>
+
+      <div class="skills-learned">
+        <span class="skill-tag highlight">VLAN Creation</span>
+        <span class="skill-tag highlight">Access Ports</span>
+        <span class="skill-tag highlight">show vlan brief</span>
+        <span class="skill-tag">Broadcast Domains</span>
+        <span class="skill-tag">Layer 2 Segmentation</span>
+        <span class="skill-tag">Cisco 2960</span>
+        <span class="skill-tag">CLI Navigation</span>
+        <span class="skill-tag">Port Assignment</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- LOCKED LABS -->
+  <p class="section-title">Upcoming Labs</p>
+
+  <div class="lab-card coming-soon">
+    <div class="lab-card-header">
+      <div>
+        <div class="lab-number">LAB 02 / SWITCHING</div>
+        <div class="lab-title">Inter-VLAN Routing — Router on a Stick</div>
+      </div>
+      <span class="lab-status locked">LOCKED</span>
+    </div>
+    <div class="locked-overlay">🔒 &nbsp; IN PROGRESS — CHECK BACK SOON</div>
+  </div>
+
+  <div class="lab-card coming-soon">
+    <div class="lab-card-header">
+      <div>
+        <div class="lab-number">LAB 03 / ROUTING</div>
+        <div class="lab-title">OSPF Single Area Configuration</div>
+      </div>
+      <span class="lab-status locked">LOCKED</span>
+    </div>
+    <div class="locked-overlay">🔒 &nbsp; IN PROGRESS — CHECK BACK SOON</div>
+  </div>
+
+  <div class="lab-card coming-soon">
+    <div class="lab-card-header">
+      <div>
+        <div class="lab-number">LAB 04 / ROUTING</div>
+        <div class="lab-title">EIGRP Configuration & Tuning</div>
+      </div>
+      <span class="lab-status locked">LOCKED</span>
+    </div>
+    <div class="locked-overlay">🔒 &nbsp; IN PROGRESS — CHECK BACK SOON</div>
+  </div>
+
+  <!-- LinkedIn Post -->
+  <div class="linkedin-section">
+    <p class="section-title">LinkedIn Post — Lab 01</p>
+
+    <div class="linkedin-card">
+      <div class="linkedin-header">
+        <div class="li-icon">in</div>
+        <span>Ready to copy & post</span>
+      </div>
+      <div class="linkedin-post">
+        <div class="post-author">
+          <div class="author-avatar">NE</div>
+          <div class="author-info">
+            <p>Network Engineer</p>
+            <p>// Building in public</p>
+          </div>
+        </div>
+        <div class="post-content" id="post-text">🔧 <span class="highlight">Lab 1 Complete</span> — VLAN Segmentation on Cisco Packet Tracer
+
+Just finished my first hands-on networking lab as I work towards my CCNA certification, and I already learned something that every real network engineer uses daily.
+
+🏢 <span class="highlight">The Scenario:</span>
+A company with 3 departments — HR, IT, and Sales — all sharing the same physical switch. The goal: isolate their traffic completely so they can't see each other's data.
+
+⚙️ <span class="highlight">What I configured:</span>
+• Created VLANs 10, 20, and 30 on a Cisco 2960 switch
+• Assigned access ports for each department
+• Verified isolation using ping tests
+• Used show vlan brief to confirm the configuration
+
+💡 <span class="highlight">The key insight I learned:</span>
+A switch without VLANs puts everyone in the same broadcast domain — meaning HR can see Sales traffic. VLANs fix this at Layer 2, without needing a router.
+
+After config:
+✅ HR-PC1 → HR-PC2 (same VLAN): SUCCESS
+❌ HR-PC1 → IT-PC1 (different VLAN): ISOLATED — by design!
+
+📈 <span class="highlight">Next up:</span> Inter-VLAN Routing (Router-on-a-Stick) — making departments communicate ONLY through a controlled router interface.
+
+Building this portfolio one lab at a time. 🚀</div>
+        <div class="post-tags">
+          <span class="post-tag">#Networking</span>
+          <span class="post-tag">#CCNA</span>
+          <span class="post-tag">#CiscoPacketTracer</span>
+          <span class="post-tag">#VLAN</span>
+          <span class="post-tag">#NetworkEngineer</span>
+          <span class="post-tag">#LearningInPublic</span>
+          <span class="post-tag">#Cisco</span>
+        </div>
+      </div>
+      <button class="copy-btn" id="copyBtn" onclick="copyPost()">
+        📋 &nbsp; Copy Post to Clipboard
+      </button>
+    </div>
+  </div>
+
+  <footer>
+    <p>// Updated after each completed lab</p>
+    <div class="footer-stamp">1 / 10 LABS DONE</div>
+  </footer>
+
+</div>
+
+<script>
+function copyPost() {
+  const postText = `🔧 Lab 1 Complete — VLAN Segmentation on Cisco Packet Tracer
+
+Just finished my first hands-on networking lab as I work towards my CCNA certification, and I already learned something that every real network engineer uses daily.
+
+🏢 The Scenario:
+A company with 3 departments — HR, IT, and Sales — all sharing the same physical switch. The goal: isolate their traffic completely so they can't see each other's data.
+
+⚙️ What I configured:
+• Created VLANs 10, 20, and 30 on a Cisco 2960 switch
+• Assigned access ports for each department
+• Verified isolation using ping tests
+• Used show vlan brief to confirm the configuration
+
+💡 The key insight I learned:
+A switch without VLANs puts everyone in the same broadcast domain — meaning HR can see Sales traffic. VLANs fix this at Layer 2, without needing a router.
+
+After config:
+✅ HR-PC1 → HR-PC2 (same VLAN): SUCCESS
+❌ HR-PC1 → IT-PC1 (different VLAN): ISOLATED — by design!
+
+📈 Next up: Inter-VLAN Routing (Router-on-a-Stick) — making departments communicate ONLY through a controlled router interface.
+
+Building this portfolio one lab at a time. 🚀
+
+#Networking #CCNA #CiscoPacketTracer #VLAN #NetworkEngineer #LearningInPublic #Cisco`;
+
+  navigator.clipboard.writeText(postText).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = '✅  Copied! Paste directly into LinkedIn';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = '📋  Copy Post to Clipboard';
+      btn.classList.remove('copied');
+    }, 3000);
+  });
+}
+</script>
+</body>
+</html>

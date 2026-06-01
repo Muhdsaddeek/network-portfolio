@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinkedIn Post — Lab 1</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #f0f2f5;
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .wrapper {
+    max-width: 560px;
+    width: 100%;
+  }
+
+  .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #666;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+  .card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+    overflow: hidden;
+  }
+
+  /* LinkedIn-style header */
+  .card-header {
+    background: #0077b6;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .li-logo {
+    width: 24px;
+    height: 24px;
+    background: white;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 14px;
+    color: #0077b6;
+    font-family: sans-serif;
+  }
+
+  .card-header span {
+    color: white;
+    font-size: 13px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 1px;
+  }
+
+  /* Post body */
+  .post-body {
+    padding: 20px;
+  }
+
+  .author-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .avatar {
+    width: 48px;
+    height: 48px;
+    background: #1a1410;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 800;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .author-info p:first-child {
+    font-weight: 700;
+    font-size: 15px;
+    color: #1a1a1a;
+  }
+
+  .author-info p:last-child {
+    font-size: 12px;
+    color: #888;
+    margin-top: 2px;
+  }
+
+  .post-text {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #2a2a2a;
+    white-space: pre-line;
+    margin-bottom: 16px;
+  }
+
+  .post-text .bold { font-weight: 700; color: #0077b6; }
+
+  .hashtags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+
+  .hashtag {
+    color: #0077b6;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* Copy button */
+  .copy-btn {
+    width: 100%;
+    padding: 14px;
+    background: #0077b6;
+    color: white;
+    border: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    border-top: 1px solid #e0e0e0;
+  }
+
+  .copy-btn:hover { background: #005f92; }
+  .copy-btn.copied { background: #2d6a4f; }
+
+  .instructions {
+    margin-top: 16px;
+    background: #fffbf0;
+    border: 1px solid #f4a261;
+    border-radius: 6px;
+    padding: 14px 16px;
+    font-size: 13px;
+    color: #555;
+    line-height: 1.7;
+  }
+
+  .instructions strong {
+    color: #e85d04;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .step {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+
+  .step-num {
+    background: #e85d04;
+    color: white;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+  <p class="label">// Lab 1 — LinkedIn Post</p>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="li-logo">in</div>
+      <span>LinkedIn Post — Ready to Copy</span>
+    </div>
+
+    <div class="post-body">
+      <div class="author-row">
+        <div class="avatar">NE</div>
+        <div class="author-info">
+          <p>Network Engineer</p>
+          <p>Building in public · CCNA Track</p>
+        </div>
+      </div>
+
+      <div class="post-text">🔧 <span class="bold">Lab 1 Complete</span> — VLAN Segmentation on Cisco Packet Tracer
+
+Just finished my first hands-on networking lab working towards my CCNA, and I already learned something every real network engineer uses daily.
+
+🏢 <span class="bold">The Scenario:</span>
+A company with 3 departments — HR, IT, and Sales — all sharing one physical switch. Goal: isolate their traffic so they can't see each other's data.
+
+⚙️ <span class="bold">What I configured:</span>
+• Created VLANs 10, 20, and 30 on a Cisco 2960 switch
+• Assigned access ports to each department
+• Verified isolation with ping tests
+• Used show vlan brief to confirm config
+
+💡 <span class="bold">Key insight:</span>
+A switch without VLANs puts everyone in the same broadcast domain — HR can literally see Sales traffic. VLANs fix this at Layer 2, no router needed.
+
+Results after config:
+✅ HR-PC1 → HR-PC2 (same VLAN 10): SUCCESS
+❌ HR-PC1 → IT-PC1 (VLAN 10 vs 20): ISOLATED — by design!
+❌ HR-PC1 → Sales (VLAN 10 vs 30): ISOLATED — by design!
+
+📈 <span class="bold">Next up:</span> Inter-VLAN Routing (Router-on-a-Stick) — allowing controlled communication between departments through a router.
+
+Building this portfolio one lab at a time. 🚀</div>
+
+      <div class="hashtags">
+        <span class="hashtag">#Networking</span>
+        <span class="hashtag">#CCNA</span>
+        <span class="hashtag">#CiscoPacketTracer</span>
+        <span class="hashtag">#VLAN</span>
+        <span class="hashtag">#NetworkEngineer</span>
+        <span class="hashtag">#LearningInPublic</span>
+        <span class="hashtag">#Cisco</span>
+        <span class="hashtag">#ITCareer</span>
+      </div>
+    </div>
+
+    <button class="copy-btn" id="copyBtn" onclick="copyPost()">
+      📋 &nbsp; Copy Post to Clipboard
+    </button>
+  </div>
+
+  <div class="instructions">
+    <strong>// HOW TO POST ON LINKEDIN</strong>
+    <div class="step"><span class="step-num">1</span><span>Click the Copy button above</span></div>
+    <div class="step"><span class="step-num">2</span><span>Go to LinkedIn → click "Start a post"</span></div>
+    <div class="step"><span class="step-num">3</span><span>Paste (Ctrl+V) the text</span></div>
+    <div class="step"><span class="step-num">4</span><span>Optional: attach a screenshot of your Packet Tracer topology</span></div>
+    <div class="step"><span class="step-num">5</span><span>Hit Post! 🚀</span></div>
+  </div>
+</div>
+
+<script>
+function copyPost() {
+  const text = `🔧 Lab 1 Complete — VLAN Segmentation on Cisco Packet Tracer
+
+Just finished my first hands-on networking lab working towards my CCNA, and I already learned something every real network engineer uses daily.
+
+🏢 The Scenario:
+A company with 3 departments — HR, IT, and Sales — all sharing one physical switch. Goal: isolate their traffic so they can't see each other's data.
+
+⚙️ What I configured:
+• Created VLANs 10, 20, and 30 on a Cisco 2960 switch
+• Assigned access ports to each department
+• Verified isolation with ping tests
+• Used show vlan brief to confirm config
+
+💡 Key insight:
+A switch without VLANs puts everyone in the same broadcast domain — HR can literally see Sales traffic. VLANs fix this at Layer 2, no router needed.
+
+Results after config:
+✅ HR-PC1 → HR-PC2 (same VLAN 10): SUCCESS
+❌ HR-PC1 → IT-PC1 (VLAN 10 vs 20): ISOLATED — by design!
+❌ HR-PC1 → Sales (VLAN 10 vs 30): ISOLATED — by design!
+
+📈 Next up: Inter-VLAN Routing (Router-on-a-Stick) — allowing controlled communication between departments through a router.
+
+Building this portfolio one lab at a time. 🚀
+
+#Networking #CCNA #CiscoPacketTracer #VLAN #NetworkEngineer #LearningInPublic #Cisco #ITCareer`;
+
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = '✅  Copied! Go paste it on LinkedIn';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = '📋  Copy Post to Clipboard';
+      btn.classList.remove('copied');
+    }, 4000);
+  });
+}
+</script>
+</body>
+</html>
