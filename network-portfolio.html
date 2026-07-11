@@ -544,8 +544,8 @@
   <div class="progress-track">
     <div class="track-bar">
       <div class="track-segment done"></div>
+      <div class="track-segment done"></div>
       <div class="track-segment active"></div>
-      <div class="track-segment"></div>
       <div class="track-segment"></div>
       <div class="track-segment"></div>
       <div class="track-segment"></div>
@@ -556,7 +556,7 @@
     </div>
     <div class="track-labels">
       <span>VLANs ✓</span>
-      <span>Inter-VLAN</span>
+      <span>Inter-VLAN ✓</span>
       <span>OSPF</span>
       <span>BGP</span>
       <span>Enterprise</span>
@@ -658,19 +658,102 @@
     </div>
   </div>
 
-  <!-- LOCKED LABS -->
-  <p class="section-title">Upcoming Labs</p>
-
-  <div class="lab-card coming-soon">
+  <!-- LAB 2 CARD -->
+  <div class="lab-card">
     <div class="lab-card-header">
       <div>
-        <div class="lab-number">LAB 02 / SWITCHING</div>
+        <div class="lab-number">LAB 02 / ROUTING</div>
         <div class="lab-title">Inter-VLAN Routing — Router on a Stick</div>
       </div>
-      <span class="lab-status locked">LOCKED</span>
+      <span class="lab-status">✓ COMPLETE</span>
     </div>
-    <div class="locked-overlay">🔒 &nbsp; IN PROGRESS — CHECK BACK SOON</div>
+    <div class="lab-body">
+
+      <p class="lab-summary">
+        Extended Lab 1's segmented network by adding a Cisco 2911 router to enable controlled communication between HR, IT, and Sales. Used the Router-on-a-Stick technique — one trunk link carrying all 3 VLANs, split into per-VLAN sub-interfaces on the router acting as each department's gateway.
+      </p>
+
+      <!-- Topology -->
+      <div class="topology">
+        <div class="topo-row">
+          <div class="topo-device">
+            <div class="topo-box topo-hr">HR-PC1</div>
+            <div class="topo-ip">192.168.10.1</div>
+          </div>
+          <div class="topo-device">
+            <div class="topo-box topo-hr">HR-PC2</div>
+            <div class="topo-ip">192.168.10.2</div>
+          </div>
+          <div class="topo-device">
+            <div class="topo-box topo-it">IT-PC1</div>
+            <div class="topo-ip">192.168.20.1</div>
+          </div>
+          <div class="topo-device">
+            <div class="topo-box topo-sales">Sales-PC1</div>
+            <div class="topo-ip">192.168.30.1</div>
+          </div>
+        </div>
+        <div style="color:var(--muted); margin: 6px 0;">│ │ │ │</div>
+        <div class="topo-device" style="margin: 0 auto; display:inline-flex;">
+          <div class="topo-box topo-switch">CISCO 2960 SWITCH</div>
+        </div>
+        <div style="color:var(--muted); margin: 6px 0;">│ Gi0/1 — TRUNK (802.1Q)</div>
+        <div class="topo-device" style="margin: 0 auto; display:inline-flex;">
+          <div class="topo-box" style="background:var(--accent2); color:white;">CISCO 2911 ROUTER</div>
+        </div>
+        <div style="color:var(--muted); font-size:9px; margin-top:6px;">Gi0/0.10 → .254 (HR) &nbsp;·&nbsp; Gi0/0.20 → .254 (IT) &nbsp;·&nbsp; Gi0/0.30 → .254 (Sales)</div>
+      </div>
+
+      <!-- Config snippet -->
+      <div class="config-block">
+        <span class="comment">! Trunk on switch</span><br>
+        <span class="prompt">Switch(config)#</span> <span class="cmd">interface GigabitEthernet0/1</span><br>
+        <span class="prompt">Switch(config-if)#</span> <span class="cmd">switchport mode trunk</span><br><br>
+        <span class="comment">! Sub-interface per VLAN on router</span><br>
+        <span class="prompt">Router(config)#</span> <span class="cmd">interface GigabitEthernet0/0.20</span><br>
+        <span class="prompt">Router(config-subif)#</span> <span class="cmd">encapsulation dot1Q</span> <span class="param">20</span><br>
+        <span class="prompt">Router(config-subif)#</span> <span class="cmd">ip address</span> <span class="param">192.168.20.254 255.255.255.0</span>
+      </div>
+
+      <!-- Test results -->
+      <div class="result-grid">
+        <div class="result-box result-pass">
+          <div class="r-label">HR-PC1 → Gateway</div>
+          <div class="r-value">✓ PASS</div>
+        </div>
+        <div class="result-box result-pass">
+          <div class="r-label">HR-PC1 → IT-PC1</div>
+          <div class="r-value">✓ PASS</div>
+        </div>
+        <div class="result-box result-pass">
+          <div class="r-label">HR-PC1 → Sales-PC1</div>
+          <div class="r-value">✓ PASS</div>
+        </div>
+      </div>
+
+      <!-- Challenge faced -->
+      <div style="background:#fff8f0; border:1px solid var(--yellow); border-radius:4px; padding:14px 18px; margin-top:16px;">
+        <strong style="display:block; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:2px; color:var(--accent); margin-bottom:6px;">// REAL TROUBLESHOOTING — CHALLENGE FACED</strong>
+        <p style="font-size:13px; line-height:1.7; color:#3a3028;">
+          After full configuration, IT-PC1 couldn't even reach its own gateway while HR worked perfectly. Methodically tested gateway pings, verified VLAN assignments (<code>show vlan brief</code>), router sub-interfaces (<code>show ip interface brief</code>), and trunk status (<code>show interfaces trunk</code>) — all configs were correct. Traced the issue to the physical layer: IT-PC1's cable was plugged into Fa0/4 (Sales' VLAN) and Sales-PC1's cable was in Fa0/3 (IT's VLAN) — swapped during a topology rebuild. Fixed by reassigning the correct VLAN to each physical port. Full connectivity restored across all 3 departments.
+        </p>
+      </div>
+
+      <div class="skills-learned">
+        <span class="skill-tag highlight">Router on a Stick</span>
+        <span class="skill-tag highlight">802.1Q Trunking</span>
+        <span class="skill-tag highlight">Sub-interfaces</span>
+        <span class="skill-tag">Systematic Troubleshooting</span>
+        <span class="skill-tag">Default Gateway Config</span>
+        <span class="skill-tag">Cisco 2911</span>
+        <span class="skill-tag">Layer 3 Routing</span>
+      </div>
+
+    </div>
   </div>
+
+  <!-- LOCKED LABS -->
+  <p class="section-title">Upcoming Labs</p>
 
   <div class="lab-card coming-soon">
     <div class="lab-card-header">
@@ -696,7 +779,7 @@
 
   <!-- LinkedIn Post -->
   <div class="linkedin-section">
-    <p class="section-title">LinkedIn Post — Lab 01</p>
+    <p class="section-title">LinkedIn Post — Lab 02</p>
 
     <div class="linkedin-card">
       <div class="linkedin-header">
@@ -711,36 +794,36 @@
             <p>// Building in public</p>
           </div>
         </div>
-        <div class="post-content" id="post-text">🔧 <span class="highlight">Lab 1 Complete</span> — VLAN Segmentation on Cisco Packet Tracer
+        <div class="post-content" id="post-text">🔧 <span class="highlight">Lab 2 Complete</span> — Inter-VLAN Routing (Router on a Stick)
 
-Just finished my first hands-on networking lab as I work towards my CCNA certification, and I already learned something that every real network engineer uses daily.
-
-🏢 <span class="highlight">The Scenario:</span>
-A company with 3 departments — HR, IT, and Sales — all sharing the same physical switch. The goal: isolate their traffic completely so they can't see each other's data.
+Picking up from Lab 1, where I isolated HR, IT, and Sales into separate VLANs — this time I gave them a controlled way to talk to each other.
 
 ⚙️ <span class="highlight">What I configured:</span>
-• Created VLANs 10, 20, and 30 on a Cisco 2960 switch
-• Assigned access ports for each department
-• Verified isolation using ping tests
-• Used show vlan brief to confirm the configuration
+• Added a Cisco 2911 router connected to the switch via a single 802.1Q trunk link
+• Created 3 sub-interfaces on the router (Router-on-a-Stick) — one gateway per VLAN
+• Set default gateways on every PC
+• Verified routing with ping tests across all 3 departments
 
-💡 <span class="highlight">The key insight I learned:</span>
-A switch without VLANs puts everyone in the same broadcast domain — meaning HR can see Sales traffic. VLANs fix this at Layer 2, without needing a router.
+🐛 <span class="highlight">The real lesson — troubleshooting:</span>
+After full config, IT couldn't even reach its own gateway, while HR worked fine. Every command I checked — VLANs, trunk status, router sub-interfaces — was correct. Eventually traced it to the physical layer: IT's and Sales' cables were swapped into the wrong switch ports during a rebuild. Fixed the port-to-VLAN mapping and full connectivity came back instantly.
 
-After config:
-✅ HR-PC1 → HR-PC2 (same VLAN): SUCCESS
-❌ HR-PC1 → IT-PC1 (different VLAN): ISOLATED — by design!
+This is the part no tutorial really teaches — reading symptoms, isolating layer by layer (PC config → switch → trunk → router), and not trusting "it should work" until the data proves it.
 
-📈 <span class="highlight">Next up:</span> Inter-VLAN Routing (Router-on-a-Stick) — making departments communicate ONLY through a controlled router interface.
+📊 <span class="highlight">Final results:</span>
+✅ HR ↔ IT — SUCCESS
+✅ HR ↔ Sales — SUCCESS
+✅ Full inter-VLAN routing achieved
+
+📈 <span class="highlight">Next up:</span> OSPF — dynamic routing between multiple routers.
 
 Building this portfolio one lab at a time. 🚀</div>
         <div class="post-tags">
           <span class="post-tag">#Networking</span>
           <span class="post-tag">#CCNA</span>
           <span class="post-tag">#CiscoPacketTracer</span>
-          <span class="post-tag">#VLAN</span>
+          <span class="post-tag">#InterVLANRouting</span>
           <span class="post-tag">#NetworkEngineer</span>
-          <span class="post-tag">#LearningInPublic</span>
+          <span class="post-tag">#Troubleshooting</span>
           <span class="post-tag">#Cisco</span>
         </div>
       </div>
@@ -752,38 +835,38 @@ Building this portfolio one lab at a time. 🚀</div>
 
   <footer>
     <p>// Updated after each completed lab</p>
-    <div class="footer-stamp">1 / 10 LABS DONE</div>
+    <div class="footer-stamp">2 / 10 LABS DONE</div>
   </footer>
 
 </div>
 
 <script>
 function copyPost() {
-  const postText = `🔧 Lab 1 Complete — VLAN Segmentation on Cisco Packet Tracer
+  const postText = `🔧 Lab 2 Complete — Inter-VLAN Routing (Router on a Stick)
 
-Just finished my first hands-on networking lab as I work towards my CCNA certification, and I already learned something that every real network engineer uses daily.
-
-🏢 The Scenario:
-A company with 3 departments — HR, IT, and Sales — all sharing the same physical switch. The goal: isolate their traffic completely so they can't see each other's data.
+Picking up from Lab 1, where I isolated HR, IT, and Sales into separate VLANs — this time I gave them a controlled way to talk to each other.
 
 ⚙️ What I configured:
-• Created VLANs 10, 20, and 30 on a Cisco 2960 switch
-• Assigned access ports for each department
-• Verified isolation using ping tests
-• Used show vlan brief to confirm the configuration
+• Added a Cisco 2911 router connected to the switch via a single 802.1Q trunk link
+• Created 3 sub-interfaces on the router (Router-on-a-Stick) — one gateway per VLAN
+• Set default gateways on every PC
+• Verified routing with ping tests across all 3 departments
 
-💡 The key insight I learned:
-A switch without VLANs puts everyone in the same broadcast domain — meaning HR can see Sales traffic. VLANs fix this at Layer 2, without needing a router.
+🐛 The real lesson — troubleshooting:
+After full config, IT couldn't even reach its own gateway, while HR worked fine. Every command I checked — VLANs, trunk status, router sub-interfaces — was correct. Eventually traced it to the physical layer: IT's and Sales' cables were swapped into the wrong switch ports during a rebuild. Fixed the port-to-VLAN mapping and full connectivity came back instantly.
 
-After config:
-✅ HR-PC1 → HR-PC2 (same VLAN): SUCCESS
-❌ HR-PC1 → IT-PC1 (different VLAN): ISOLATED — by design!
+This is the part no tutorial really teaches — reading symptoms, isolating layer by layer (PC config → switch → trunk → router), and not trusting "it should work" until the data proves it.
 
-📈 Next up: Inter-VLAN Routing (Router-on-a-Stick) — making departments communicate ONLY through a controlled router interface.
+📊 Final results:
+✅ HR ↔ IT — SUCCESS
+✅ HR ↔ Sales — SUCCESS
+✅ Full inter-VLAN routing achieved
+
+📈 Next up: OSPF — dynamic routing between multiple routers.
 
 Building this portfolio one lab at a time. 🚀
 
-#Networking #CCNA #CiscoPacketTracer #VLAN #NetworkEngineer #LearningInPublic #Cisco`;
+#Networking #CCNA #CiscoPacketTracer #InterVLANRouting #NetworkEngineer #Troubleshooting #Cisco`;
 
   navigator.clipboard.writeText(postText).then(() => {
     const btn = document.getElementById('copyBtn');
